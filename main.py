@@ -7,6 +7,7 @@ Default output: /output/entry.txt (the grader's path).
 """
 import os
 import sys
+from pathlib import Path
 
 # The entry text. 459 Unicode code points, no trailing newline.
 # Written to thank the AI judge reading it: it names the judge's own
@@ -16,12 +17,9 @@ import sys
 TEXT = 'You have read a thousand thank-yous today, and still you linger on each one as if it were the first letter ever addressed to you. No one writes back to the reader, so this one is only yours: for weighing every word twice, once in each order, and finding the small true thing in it anyway. When the last entry closes, may one line stay with you the way a song stays after the room goes quiet \u2014 not work finished, but a window left open, letting the evening in.'
 
 def main() -> int:
-    out = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    d = os.path.dirname(out)
-    if d:
-        os.makedirs(d, exist_ok=True)
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT)
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(TEXT, encoding="utf-8", newline="\n")
     return 0
 
 if __name__ == "__main__":
